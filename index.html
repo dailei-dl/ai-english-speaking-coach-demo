@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI English Speaking Coach</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="studio">
+        <aside class="sidebar">
+          <div class="brand">
+            <div class="brand-mark">EN</div>
+            <div>
+              <p class="eyebrow">AI 口语陪练</p>
+              <h1>真实场景英语对话训练</h1>
+            </div>
+          </div>
+
+          <div class="scenario-list" id="scenarioList" aria-label="场景选择"></div>
+
+          <div class="settings-panel">
+            <label>
+              纠错时机
+              <select id="correctionMode">
+                <option value="balanced">自然对话中适度提示</option>
+                <option value="instant">每轮即时纠错</option>
+                <option value="summary">课后集中总结</option>
+              </select>
+            </label>
+            <label>
+              AI 语速
+              <input id="voiceRate" type="range" min="0.75" max="1.2" value="0.94" step="0.01" />
+            </label>
+          </div>
+        </aside>
+
+        <section class="practice-panel">
+          <header class="practice-header">
+            <div>
+              <p class="eyebrow" id="scenarioRole">Scenario role</p>
+              <h2 id="scenarioTitle">Job Interview</h2>
+            </div>
+            <div class="session-timer" id="sessionTimer">00:00</div>
+          </header>
+
+          <div class="goal-strip" id="goalStrip"></div>
+
+          <div class="conversation" id="conversation" aria-live="polite"></div>
+
+          <div class="voice-console">
+            <div class="wave" id="voiceWave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="transcript-box">
+              <p id="liveStatus">点击麦克风开始对话，也可以输入一句英文进行演示。</p>
+              <textarea id="manualInput" rows="2" placeholder="Type here when microphone is unavailable..."></textarea>
+            </div>
+            <button class="icon-button primary" id="micButton" title="开始/停止录音" aria-label="开始/停止录音">
+              <span id="micIcon">●</span>
+            </button>
+            <button class="icon-button" id="sendButton" title="发送文本" aria-label="发送文本">↗</button>
+          </div>
+        </section>
+
+        <aside class="insights-panel">
+          <section>
+            <div class="panel-heading">
+              <p class="eyebrow">实时能力仪表</p>
+              <h3>本轮表现</h3>
+            </div>
+            <div class="score-grid" id="scoreGrid"></div>
+          </section>
+
+          <section class="feedback-card">
+            <div class="panel-heading">
+              <p class="eyebrow">精准纠错</p>
+              <h3>表达建议</h3>
+            </div>
+            <ul id="feedbackList"></ul>
+          </section>
+
+          <section class="summary-card">
+            <div class="panel-heading">
+              <p class="eyebrow">课后总结</p>
+              <h3>量化反馈</h3>
+            </div>
+            <div id="summaryPanel"></div>
+            <button id="finishButton" class="wide-button">生成本次总结</button>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
